@@ -16,7 +16,7 @@ mpirun -np cores_number build/multi-raxml --split-scheduler library.so commands_
 
 # Commands file
 
-Multi-raxml runs in parallel a set of parallel programs called commands. 
+mpi-scheduler runs in parallel a set of parallel programs called commands. 
 Each line of the commands file consists in:
 * the command ID (unique)
 * the maximum number of ranks that should be allocated to run this command (must be a power of 2)

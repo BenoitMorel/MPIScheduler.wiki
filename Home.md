@@ -24,6 +24,8 @@ Each line of the commands file consists in:
 * the estimated sequential computational cost of the command. MPIScheduler uses this cost to sort the jobs, to start running the expansive jobs first. Set it to one if you don't know.
 * the arguments of the function to run. 
 
+# Example command file for --split-scheduler mode
+
 In this fictional example, we use a library prime that computes all the prime numbers between two integers and store them in an output file:
 ```
 c1 1 1 0 50000 /path/to/output_0_50000

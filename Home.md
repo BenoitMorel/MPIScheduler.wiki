@@ -6,21 +6,22 @@ For each command to run, the user has to provide his estimations of the maximum 
 # Syntax
 
 ```
-mpirun -np cores_number build/multi-raxml --split-scheduler library.so commands_file output_dir
+mpirun -np cores_number build/MPIScheduler mode binary commands_file output_dir
 ```
 
-* library.so: a shared library that contains the implementation of the function `exportable_main` that will be called on each command.
+* mode: `--split-scheduler` (binary has to be a library), `--fork-scheduler` (binary has to be an executable, and this mode only works on single-node architecture) or `--onecore-scheduler` (binary has to be an executable)
+* binary: a shared library that contains the implementation of the function `exportable_main` that will be called on each command, or an executable.
 * commands_file: The commands file (see above) contains the commands to run.
-* output_dir: The directory in which multi-raxml will output informations. This directory should already exist. multi-raxml might erase existing files in this directory.
-* cores_number: the number of computational cores. Multi-raxml uses one master rank and will then spawn `cores_number - 1` ranks to execute the input commands.
+* output_dir: The directory in which will outputs logs and statistics. This directory should already exist and be empty.
+* cores_number: the number of computational cores. .
 
 # Commands file
 
 mpi-scheduler runs in parallel a set of parallel programs called commands. 
 Each line of the commands file consists in:
 * the command ID (unique)
-* the maximum number of ranks that should be allocated to run this command (must be a power of 2)
-* the estimated sequential computational cost of the command (can be set to 1 if unknown) 
+* the maximum number of ranks that should be allocated to run this command (they will be rounded to a power of 2)
+* the estimated sequential computational cost of the command. MPIScheduler uses this cost to sort the jobs, to start running the expansive jobs first. Set it to one if you don't know.
 * the arguments of the function to run. 
 
 In this fictional example, we use a library prime that computes all the prime numbers between two integers and store them in an output file:
